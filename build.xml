@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Proyecto Ant generado para NetBeans IDE 25.
+    Proyecto  : GestionHospitalaria (Sistema de Gestión Hospitalaria)
+    Plataforma: JDK 21
+    Este script es autónomo: no requiere nbproject/build-impl.xml para compilar
+    ni ejecutar el proyecto. NetBeans IDE 25 lo reconoce como proyecto
+    "Java with Ant" gracias a nbproject/project.xml y nbproject/project.properties.
+-->
+<project name="GestionHospitalaria" default="default" basedir=".">
+    <description>Compila, empaqueta y ejecuta el Sistema de Gestión Hospitalaria.</description>
+
+    <!-- Propiedades del proyecto administradas por el IDE -->
+    <property file="nbproject/project.properties"/>
+    <property file="nbproject/private/private.properties"/>
+
+    <property name="build.dir" value="build"/>
+    <property name="build.classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="dist.jar" value="${dist.dir}/GestionHospitalaria.jar"/>
+    <property name="src.dir" value="src"/>
+    <property name="source.encoding" value="UTF-8"/>
+    <property name="main.class" value="com.hospital.sgh.Principal"/>
+    <property name="lib.dir" value="lib"/>
+    <property name="jar.classpath"
+              value="lib/sqlite-jdbc-3.54.1.0.jar lib/slf4j-api-2.0.20.jar lib/slf4j-nop-2.0.20.jar"/>
+
+    <path id="cmp.classpath">
+        <pathelement path="${javac.classpath}"/>
+    </path>
+
+    <path id="run.classpath.path">
+        <pathelement path="${run.classpath}"/>
+    </path>
+
+    <target name="default" depends="jar" description="Compila y genera el JAR distribuible."/>
+
+    <target name="-init" depends="init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${dist.dir}/lib"/>
+    </target>
+
+    <target name="init" description="Prepara los directorios de compilación.">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init" description="Compila las fuentes del proyecto.">
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               debug="true"
+               includeantruntime="false"
+               deprecation="${javac.deprecation}"
+               classpathref="cmp.classpath">
+            <compilerarg line="${javac.compilerargs}"/>
+        </javac>
+        <copy todir="${build.classes.dir}" failonerror="false" includeEmptyDirs="false">
+            <fileset dir="${src.dir}" excludes="**/*.java"/>
+        </copy>
+    </target>
+
+    <target name="jar" depends="compile" description="Empaqueta el proyecto en un JAR ejecutable.">
+        <delete dir="${dist.dir}/lib" quiet="true"/>
+        <mkdir dir="${dist.dir}/lib"/>
+        <copy todir="${dist.dir}/lib">
+            <fileset dir="${lib.dir}" includes="*.jar"/>
+        </copy>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}" compress="${jar.compress}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+                <attribute name="Class-Path" value="${jar.classpath}"/>
+                <attribute name="Implementation-Title" value="GestionHospitalaria"/>
+                <attribute name="Implementation-Version" value="1.0"/>
+                <attribute name="Enable-Native-Access" value="ALL-UNNAMED"/>
+            </manifest>
+        </jar>
+        <copy file="${dist.jar}" todir="${build.dir}" quiet="true"/>
+    </target>
+
+    <target name="run" depends="jar" description="Ejecuta la aplicación.">
+        <java classname="${main.class}" fork="true" failonerror="true" dir=".">
+            <classpath>
+                <pathelement path="${build.classes.dir}"/>
+                <pathelement path="${javac.classpath}"/>
+            </classpath>
+            <jvmarg line="${run.jvmargs}"/>
+            <sysproperty key="sgh.db" value="data/hospital.db"/>
+        </java>
+    </target>
+
+    <target name="clean" description="Elimina los artefactos generados.">
+        <delete dir="${build.dir}" quiet="true"/>
+        <delete dir="${dist.dir}" quiet="true"/>
+    </target>
+
+    <target name="javadoc" depends="compile" description="Genera la documentación Javadoc.">
+        <javadoc sourcepath="${src.dir}"
+                 destdir="${dist.javadoc.dir}"
+                 encoding="${source.encoding}"
+                 classpathref="cmp.classpath"
+                 packagenames="com.hospital.sgh.*"
+                 author="${javadoc.author}"
+                 version="${javadoc.version}"
+                 use="${javadoc.use}"
+                 windowtitle="${javadoc.windowtitle}"/>
+    </target>
+
+    <target name="test" depends="compile" description="No hay pruebas unitarias configuradas.">
+        <echo message="El proyecto no define pruebas unitarias (carpeta test/)."/>
+    </target>
+</project>

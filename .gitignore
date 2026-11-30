@@ -1,0 +1,22 @@
+# NetBeans
+build/
+dist/
+nbproject/private/
+nbbuild/
+nbdist/
+nbactions*.xml
+.cache/
+
+# Datos generados en tiempo de ejecución
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Archivo generado por el IDE al abrir el proyecto
+nbproject/build-impl.xml
